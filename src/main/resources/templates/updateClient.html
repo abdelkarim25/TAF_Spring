@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="Nav_Layout">
+<div layout:fragment="content">
+
+
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-semibold">
+            Mettre à jour les informations du client
+        </div>
+
+        <div class="card-body">
+            <!--action="/saveClient"   bjoj khdam mais mn l 2ahcen nkhadmo b thymeleaf -->
+            <form id="editForm" th:action="@{/admin/updateClient}" method="post">
+
+                <input type="hidden" name="id" th:field="${client.id}">
+                <!--<small class="text-danger" th:errors="${client.id}"></small> hit hidden-->
+
+                <div class="mb-3">
+                    <label class="form-label">Nom Client :</label>
+                    <input name="nom" type="text" class="form-control" th:field="${client.nom}" required>
+                    <small class="text-danger" th:errors="${client.nom}"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Prénom Client :</label>
+                    <input name="prenom" type="text" class="form-control" th:field="${client.prenom}" required>
+                    <small class="text-danger" th:errors="${client.prenom}"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Âge :</label>
+                    <input name="age" type="number" min="0" class="form-control" th:field="${client.age}" required>
+                    <small class="text-danger" th:errors="${client.age}"></small>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary">Modifier</button>
+                    <a th:href="@{/index}" class="btn btn-light border">Retour</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+</div>
+</html>

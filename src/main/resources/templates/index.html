@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="Nav_Layout"
+>
+
+
+<div layout:fragment="content">
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-primary text-white fw-semibold">Liste des Clients</div>
+        <div class="card-body">
+            <!--action="/index"-->
+            <form class="row g-2 align-items-center mb-3" method="get" th:action="@{/user/index}">
+                <label class="col-sm-1 col-form-label">Client :</label>
+                <div class="col-sm-4">
+                    <input type="text" class="form-control" name="keyword" th:value="${keyword}" placeholder="Rechercher par nom ou prénom...">
+                </div>
+                <div class="col-sm-2">
+                    <button class="btn btn-outline-primary w-100" type="submit">Chercher</button>
+                </div>
+                <div class="col-sm-3 ms-auto text-sm-end">
+                    <a th:href="@{/admin/addClient}" class="btn btn-warning"
+                       sec:authorize="hasRole('ADMIN')"
+                    >Nouveau Client</a>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th style="width:90px;">id</th>
+                        <th>nom</th>
+                        <th>prenom</th>
+                        <th style="width:90px;">age</th>
+                        <th style="width:200px;" sec:authorize="hasRole('ADMIN')">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${clientList}">
+                        <td th:text="${c.id}"></td>
+                        <td th:text="${c.nom}"></td>
+                        <td th:text="${c.prenom}"></td>
+                        <td th:text="${c.age}"></td>
+                        <td sec:authorize="hasRole('ADMIN')">
+                            <a class="btn btn-success btn-sm" th:href="@{'/admin/updateClient?id=' + ${c.id}}">Editer</a>
+                            <a class="btn btn-danger btn-sm" th:href="@{/admin/deleteClient(id=${c.id})}"
+                               onclick="return confirm('Are you sure!!!');">
+                            Supprimer</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+</html>
